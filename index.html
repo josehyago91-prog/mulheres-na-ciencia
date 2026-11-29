@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mulheres na Ciência | Aprender, descobrir, transformar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="nav">
+      <div class="brand">ELAS<span>CIÊNCIA</span></div>
+      <nav>
+        <a href="#mulheres">Cientistas</a>
+        <a href="#quiz-geral">Quiz</a>
+        <a href="#fale-conosco">Fale conosco</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Conhecimento que transforma</div>
+        <h1>Mulheres que mudaram a ciência.</h1>
+        <p>Conheça trajetórias, descobertas e ideias de quatro cientistas extraordinárias. Explore cada história — com ambientação visual inspirada em seus grandes feitos — e teste o que aprendeu em quizzes rápidos.</p>
+        <a class="primary" href="#mulheres" style="display:inline-block;text-decoration:none;margin-top:8px">Começar a explorar</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="mulheres">
+      <h2>Escolha uma trajetória</h2>
+      <p class="lead">Quatro áreas, quatro universos temáticos e muitas formas de imaginar o futuro.</p>
+      <div class="grid" id="cards"></div>
+      <div id="profile"></div>
+    </section>
+
+    <section class="section wrap" id="quiz-geral">
+      <h2>Desafio final</h2>
+      <p class="lead">Um quiz misto para revisar os destaques das quatro cientistas.</p>
+      <div class="quizbox" id="mixed"></div>
+    </section>
+
+    <section class="section wrap" id="fale-conosco">
+      <h2>Fale conosco</h2>
+      <p class="lead">Envie seus comentários, sugestões ou feedback sobre o projeto e as trajetórias apresentadas.</p>
+      <div class="contact-card">
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contact-name">Nome</label>
+              <input type="text" id="contact-name" name="name" placeholder="Seu nome completo" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">E-mail</label>
+              <input type="email" id="contact-email" name="email" placeholder="voce@exemplo.com" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-topic">Assunto</label>
+            <select id="contact-topic" name="topic">
+              <option value="Feedback geral">Feedback geral</option>
+              <option value="Sugestão de cientista">Sugestão de cientista</option>
+              <option value="Correção ou dúvida">Correção ou dúvida</option>
+              <option value="Uso educacional">Uso educacional</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Comentários e feedback</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Escreva seu comentário, sugestão ou avaliação..." required></textarea>
+          </div>
+
+          <button type="submit" class="primary">Enviar feedback</button>
+          <div class="contact-status" id="contact-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Conteúdo introdutório para fins educativos. Recomenda-se complementar com fontes biográficas e históricas em atividades escolares.</div>
+  </footer>
+
+  <!-- Camada de dados/API desacoplada da interface -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="quiz-service.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

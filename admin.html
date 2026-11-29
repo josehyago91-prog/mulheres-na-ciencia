@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administração | Mulheres na Ciência</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 22px 72px;
+    }
+
+    .login-card {
+      max-width: 440px;
+      margin: 24px auto 0;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+
+    .login-card h1 {
+      margin: 6px 0 8px;
+      font-size: 1.75rem;
+      color: #ffffff;
+    }
+
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .admin-header h1 {
+      margin: 4px 0 0;
+      font-size: 2rem;
+      color: #ffffff;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .secondary-btn {
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0f1320;
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .danger-btn {
+      padding: 8px 12px;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .danger-btn:hover {
+      background: rgba(239, 68, 68, 0.24);
+    }
+
+    .resolve-btn {
+      padding: 8px 12px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .resolve-btn:hover {
+      background: rgba(16, 185, 129, 0.24);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+    }
+
+    .stat-box span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .stat-box strong {
+      font-size: 1.75rem;
+      color: #ffffff;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filters select,
+    .filters input {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0f1320;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+
+    .admin-feedback-card {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--card);
+      display: grid;
+      gap: 10px;
+    }
+
+    .admin-feedback-card.is-resolved {
+      border-color: rgba(52, 211, 153, 0.28);
+      opacity: 0.85;
+    }
+
+    .admin-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .admin-card-author {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .status-pill.pending {
+      background: rgba(251, 191, 36, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fcd34d;
+    }
+
+    .status-pill.resolved {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .admin-card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 750px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="nav">
+      <a class="brand" href="index.html" style="text-decoration:none">ELAS<span>CIÊNCIA</span></a>
+      <nav>
+        <a href="index.html">Voltar ao site</a>
+        <a href="admin.html">Administração</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <!-- Ecrã de login -->
+    <section id="login-view" class="login-card">
+      <div class="eyebrow">Área restrita</div>
+      <h1>Login de Administrador</h1>
+      <p class="lead" style="font-size:0.95rem">Entre com seu e-mail e senha de administrador cadastrados no Supabase.</p>
+
+      <form id="admin-login-form" class="contact-form">
+        <div class="form-group">
+         <label for="admin-user">E-mail</label>
+         <input type="email" id="admin-user" name="email" placeholder="seu@email.com" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="admin-password">Senha</label>
+          <input type="password" id="admin-password" name="password" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="primary">Entrar no painel</button>
+        <div id="login-error" class="contact-status" role="alert"></div>
+      </form>
+
+      <p class="notice">
+        Conta de teste local (simulação de banco de dados): usuário <code>admin</code> / senha <code>admin123</code> (role: <code>adm</code>).
+      </p>
+    </section>
+
+    <!-- Painel administrativo -->
+    <section id="dashboard-view" class="hidden">
+      <div class="admin-header">
+        <div>
+          <div class="eyebrow">Gestão de mensagens</div>
+          <h1>Feedbacks Recebidos</h1>
+          <p class="lead" id="admin-session-info" style="margin:4px 0 0;font-size:0.92rem"></p>
+        </div>
+        <div class="admin-actions">
+          <button type="button" id="refresh-btn" class="secondary-btn">Atualizar</button>
+          <button type="button" id="clear-all-btn" class="danger-btn">Apagar todos</button>
+          <button type="button" id="logout-btn" class="secondary-btn">Sair</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span>Total de feedbacks</span>
+          <strong id="stat-total">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Pendentes de análise</span>
+          <strong id="stat-pending">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Resolvidos / Lidos</span>
+          <strong id="stat-resolved">0</strong>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters">
+          <input type="search" id="filter-search" placeholder="Pesquisar por nome, e-mail ou texto...">
+          <select id="filter-topic">
+            <option value="ALL">Todos os assuntos</option>
+            <option value="Feedback geral">Feedback geral</option>
+            <option value="Sugestão de cientista">Sugestão de cientista</option>
+            <option value="Correção ou dúvida">Correção ou dúvida</option>
+            <option value="Uso educacional">Uso educacional</option>
+          </select>
+          <select id="filter-status">
+            <option value="ALL">Todos os estados</option>
+            <option value="pending">Pendentes</option>
+            <option value="resolved">Resolvidos</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="admin-feedback-list" class="feedback-list"></div>
+    </section>
+  </main>
+
+ <footer>
+    <div class="wrap">Painel administrativo — os feedbacks enviados pelos visitantes ficam concentrados aqui para gestão.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+     async function authenticateAdmin(email, password) {
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email.trim(),
+    password: password
+  });
+
+  if (error) {
+    return { ok: false, message: 'E-mail ou senha inválidos.' };
+  }
+
+  const user = data.user;
+
+  if (user.app_metadata?.role !== 'admin') {
+    await supabaseClient.auth.signOut();
+    return {
+      ok: false,
+      message: 'Esta conta não possui permissão de administrador.'
+    };
+  }
+
+  return { ok: true, user };
+}
+
+function escapeHtml(value) {
+  const div = document.createElement('div');
+  div.textContent = String(value ?? '');
+  return div.innerHTML;
+}
+
+function updateStats(items) {
+  const total = items.length;
+  const resolved = items.filter(item => item.status === 'resolved').length;
+
+  document.querySelector('#stat-total').textContent = total;
+  document.querySelector('#stat-pending').textContent = total - resolved;
+  document.querySelector('#stat-resolved').textContent = resolved;
+}
+
+async function loadFeedbacks() {
+  const { data, error } = await supabaseClient
+    .from('feedbacks')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Erro ao carregar feedbacks:', error);
+    throw error;
+  }
+
+  return data || [];
+}
+
+async function renderAdminFeedbacks() {
+  const listEl = document.querySelector('#admin-feedback-list');
+
+  listEl.innerHTML = '<div class="empty">Carregando feedbacks...</div>';
+
+  try {
+    const items = await loadFeedbacks();
+
+    updateStats(items);
+
+    const search = document.querySelector('#filter-search').value.trim().toLowerCase();
+    const topic = document.querySelector('#filter-topic').value;
+    const status = document.querySelector('#filter-status').value;
+
+    const filtered = items.filter(item => {
+      const matchesTopic = topic === 'ALL' || item.topic === topic;
+      const matchesStatus = status === 'ALL' || item.status === status;
+
+      const haystack = `${item.name} ${item.email} ${item.topic} ${item.message}`.toLowerCase();
+
+      return matchesTopic && matchesStatus && (!search || haystack.includes(search));
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="empty">Nenhum feedback encontrado com os filtros atuais.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(item => {
+      const isResolved = item.status === 'resolved';
+      const dateLabel = item.created_at
+        ? new Date(item.created_at).toLocaleString('pt-BR')
+        : '';
+
+      return `
+        <article class="admin-feedback-card ${isResolved ? 'is-resolved' : ''}">
+          <div class="admin-card-top">
+            <div class="admin-card-author">
+              <strong>${escapeHtml(item.name)}</strong>
+              <span style="color:var(--muted);font-size:0.88rem">
+                &lt;${escapeHtml(item.email)}&gt;
+              </span>
+              <span class="tag">${escapeHtml(item.topic)}</span>
+              <span class="status-pill ${isResolved ? 'resolved' : 'pending'}">
+                ${isResolved ? 'Resolvido' : 'Pendente'}
+              </span>
+            </div>
+            <span style="color:var(--muted);font-size:0.85rem">
+              ${escapeHtml(dateLabel)}
+            </span>
+          </div>
+
+          <p class="feedback-body">${escapeHtml(item.message)}</p>
+
+          <div class="admin-card-footer">
+            <span style="color:var(--muted);font-size:0.8rem">
+              ID: ${escapeHtml(item.id)}
+            </span>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="resolve-btn"
+                data-action="toggle-status" data-id="${escapeHtml(item.id)}">
+                ${isResolved ? 'Marcar pendente' : 'Marcar resolvido'}
+              </button>
+
+              <button type="button" class="danger-btn"
+                data-action="delete" data-id="${escapeHtml(item.id)}">
+                Excluir
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+  } catch (error) {
+    listEl.innerHTML = '<div class="empty">Não foi possível carregar os feedbacks. Verifique as permissões do Supabase.</div>';
+  }
+}
+
+function showDashboard(user) {
+  document.querySelector('#login-view').classList.add('hidden');
+  document.querySelector('#dashboard-view').classList.remove('hidden');
+
+  document.querySelector('#admin-session-info').textContent =
+    `Sessão ativa: ${user.email} (Administrador)`;
+
+  renderAdminFeedbacks();
+}
+
+function showLogin() {
+  document.querySelector('#dashboard-view').classList.add('hidden');
+  document.querySelector('#login-view').classList.remove('hidden');
+  document.querySelector('#login-error').textContent = '';
+}
+
+document.querySelector('#admin-login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const email = document.querySelector('#admin-user').value;
+  const password = document.querySelector('#admin-password').value;
+  const errorEl = document.querySelector('#login-error');
+
+  errorEl.textContent = 'Verificando acesso...';
+
+  const result = await authenticateAdmin(email, password);
+
+  if (!result.ok) {
+    errorEl.textContent = result.message;
+    return;
+  }
+
+  e.target.reset();
+  showDashboard(result.user);
+});
+
+document.querySelector('#logout-btn').addEventListener('click', async () => {
+  await supabaseClient.auth.signOut();
+  showLogin();
+});
+
+document.querySelector('#refresh-btn').addEventListener('click', renderAdminFeedbacks);
+
+document.querySelector('#clear-all-btn').addEventListener('click', async () => {
+  if (!confirm('Deseja realmente apagar todos os feedbacks?')) return;
+
+  const { error } = await supabaseClient
+    .from('feedbacks')
+    .delete()
+    .not('id', 'is', null);
+
+  if (error) {
+    alert('Não foi possível apagar os feedbacks.');
+    console.error(error);
+    return;
+  }
+
+  renderAdminFeedbacks();
+});
+
+document.querySelector('#filter-search').addEventListener('input', renderAdminFeedbacks);
+document.querySelector('#filter-topic').addEventListener('change', renderAdminFeedbacks);
+document.querySelector('#filter-status').addEventListener('change', renderAdminFeedbacks);
+
+document.querySelector('#admin-feedback-list').addEventListener('click', async (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+
+  const id = btn.dataset.id;
+  const action = btn.dataset.action;
+
+  if (action === 'delete') {
+    if (!confirm('Deseja excluir este feedback?')) return;
+
+    const { error } = await supabaseClient
+      .from('feedbacks')
+      .delete()
+      .eq('id', id);
+
+    if (error) {
+      alert('Não foi possível excluir o feedback.');
+      console.error(error);
+      return;
+    }
+  }
+
+  if (action === 'toggle-status') {
+    const { data: current, error: readError } = await supabaseClient
+      .from('feedbacks')
+      .select('status')
+      .eq('id', id)
+      .single();
+
+    if (readError) {
+      alert('Não foi possível consultar o feedback.');
+      console.error(readError);
+      return;
+    }
+
+    const newStatus = current.status === 'resolved' ? 'pending' : 'resolved';
+
+    const { error } = await supabaseClient
+      .from('feedbacks')
+      .update({ status: newStatus })
+      .eq('id', id);
+
+    if (error) {
+      alert('Não foi possível atualizar o status.');
+      console.error(error);
+      return;
+    }
+  }
+
+  renderAdminFeedbacks();
+});
+
+async function checkAdminSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    showLogin();
+    return;
+  }
+
+  const user = data.session.user;
+
+  if (user.app_metadata?.role !== 'admin') {
+    await supabaseClient.auth.signOut();
+    showLogin();
+    return;
+  }
+
+  showDashboard(user);
+}
+
+checkAdminSession();
+  </script>
+</body>
+</html>
