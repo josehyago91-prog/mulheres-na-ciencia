@@ -320,8 +320,12 @@
     password: password
   });
 
-  if (error) {
-    return { ok: false, message: 'E-mail ou senha inválidos.' };
+ if (error) {
+  console.error('Erro real do Supabase:', error);
+  return {
+    ok: false,
+    message: 'Erro de autenticação. Confira o Console do navegador.'
+  };
   }
 
   const user = data.user;
